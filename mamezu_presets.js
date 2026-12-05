@@ -6,29 +6,49 @@
 
   const STYLE_DEFS = {
     dimExtStyles: [
-      { id: 'tick_short',  label: '① 建築斜線＋短補助線' },
-      { id: 'tick_long',   label: '② 建築斜線＋長補助線' },
-      { id: 'arrow_out',   label: '③ 外向き黒矢印＋補助線' },
-      { id: 'arrow_in',    label: '④ 内向き黒矢印＋補助線' },
-      { id: 'open_arrow',  label: '⑤ 白抜き矢印＋補助線' },
-      { id: 'dot_ext',     label: '⑥ 黒丸点＋補助線' },
-      { id: 'circle_open', label: '⑦ 白丸＋補助線' },
-      { id: 'bar_ext',     label: '⑧ 垂直止線＋延長補助線' },
-      { id: 'center_ext',  label: '⑨ 一点鎖線基準補助線' },
-      { id: 'none_ext',    label: '⑩ 補助線なし（線のみ）' }
+      { id: 'arrow_in',       label: '① ▶◀ 内向き黒三角' },
+      { id: 'arrow_out',      label: '② ◀▶ 外向き黒三角' },
+      { id: 'open_in',        label: '③ ▷◁ 内向き白抜き' },
+      { id: 'open_out',       label: '④ ◁▷ 外向き白抜き' },
+      { id: 'sharp_in',       label: '⑤ ＞＜ 内向き鋭角' },
+      { id: 'sharp_out',      label: '⑥ ＜＞ 外向き鋭角' },
+      { id: 'stealth_in',     label: '⑦ ➤◀ ステルス内向' },
+      { id: 'double_in',      label: '⑧ ⏩⏪ 二重進行' },
+      { id: 'tick_45',        label: '⑨ ／ 建築斜線45°' },
+      { id: 'tick_135',       label: '⑩ ＼ 逆建築斜線' },
+      { id: 'cross_x',        label: '⑪ × 交差バツ印' },
+      { id: 'dot_filled',     label: '⑫ ● 黒丸点' },
+      { id: 'circle_open',    label: '⑬ ○ 白丸点' },
+      { id: 'bullseye',       label: '⑭ ◉ 二重丸' },
+      { id: 'square_filled',  label: '⑮ ■ 黒四角' },
+      { id: 'square_open',    label: '⑯ □ 白四角' },
+      { id: 'diamond_filled', label: '⑰ ◆ 黒ひし形' },
+      { id: 'diamond_open',   label: '⑱ ◇ 白ひし形' },
+      { id: 'wall_stop',      label: '⑲ ｜ 垂直太止線' },
+      { id: 'pierce_ext',     label: '⑳ ⇸ 境界突き抜け' }
+    ],
+    dimGuideStyles: [
+      { id: 'short',  label: '補助線:短' },
+      { id: 'long',   label: '補助線:長' },
+      { id: 'center', label: '一点鎖線' },
+      { id: 'dashed', label: '破線補助' },
+      { id: 'none',   label: '補助線なし' }
     ],
     textBoxStyles: [
-      { id: 'none',    label: '枠線なし（白フチ文字）' },
-      { id: 'solid',   label: '① 実線枠（白背景）' },
-      { id: 'double',  label: '② 二重線枠' },
-      { id: 'dashed',  label: '③ 破線枠' },
-      { id: 'dotted',  label: '④ 点線枠' },
-      { id: 'pill',    label: '⑤ 角丸カプセル枠' },
-      { id: 'cloud',   label: '⑥ もこもこ雲枠' },
-      { id: 'zigzag',  label: '⑦ ギザギザ集中線枠' },
-      { id: 'callout', label: '⑧ 吹き出し枠' },
-      { id: 'bracket', label: '⑨ 四隅カギ括弧枠' },
-      { id: 'badge',   label: '⑩ ベタ塗り反転ラベル' }
+      { id: 'none',       label: '枠線なし（白フチ文字）' },
+      { id: 'solid',      label: '① 実線枠（白背景）' },
+      { id: 'double',     label: '② 二重線枠' },
+      { id: 'dashed',     label: '③ 破線枠' },
+      { id: 'dotted',     label: '④ 点線枠' },
+      { id: 'pill',       label: '⑤ 角丸カプセル枠' },
+      { id: 'cloud',      label: '⑥ もこもこ雲枠' },
+      { id: 'zigzag',     label: '⑦ ギザギザ集中線枠' },
+      { id: 'callout',    label: '⑧ 吹き出し枠' },
+      { id: 'bracket',    label: '⑨ 四隅カギ括弧枠' },
+      { id: 'badge',      label: '⑩ ベタ塗り反転帯' },
+      { id: 'arrow_head', label: '⑪ ↦ 矢印見出し枠 ⇥' },
+      { id: 'sumi_box',   label: '⑫ 【 隅付き括弧枠 】' },
+      { id: 'stop_band',  label: '⑬ 🛑 STOP警告帯' }
     ],
     hatchPatterns: [
       { id: 'diag45',     label: '① 45°右上がり斜線' },
@@ -104,23 +124,270 @@
     ]
   };
 
-  const PRESETS_120 = [
-    { key: 'blank', cat: 'struct', name: '⬜ 01. 白紙クリア', desc: 'キャンバスを真っ白にリセット' },
-    { key: 'plan', cat: 'struct', name: '➕ 02. 通り芯平面図', desc: 'X/Y通り芯と躯体矩形ベース' },
-    { key: 'section', cat: 'struct', name: '🏗️ 03. 基礎・地中梁断面図', desc: '地中梁断面＋ハッチング＋引出線' },
-    { key: 'footing', cat: 'struct', name: '🧱 04. 独立フーチング基礎断面', desc: '割栗石・捨てコン・ベース筋断面' },
-    { key: 'rebar', cat: 'struct', name: '🔩 05. 鉄筋配筋断面（かぶり厚）', desc: '主筋・帯筋・かぶり厚40mm表記' },
-    { key: 'opening', cat: 'finish', name: '🚧 26. 開口部・手すり養生計画', desc: '床開口部のバツ印と養生指示' },
-    { key: 'sleeve', cat: 'finish', name: '⭕ 27. 貫通スリーブ納まり', desc: '梁貫通スリーブ位置と径表示' },
-    { key: 'stair', cat: 'finish', name: '🪜 28. 階段・段差断面図', desc: '蹴上180・踏面260寸法の階段断面' },
-    { key: 'piping', cat: 'mep', name: '🔧 51. 給水・排水管 系統ルート', desc: '給水管VP25・排水管VU75ルート図' },
-    { key: 'scaffold', cat: 'civil', name: '🦺 75. 外部足場・壁つなぎ安全図', desc: '外部枠組足場・壁つなぎ・親綱' }
+  // ==================== 1.5. 共通表（テーブル）テンプレート8種 ====================
+  const TABLE_TEMPLATES = {
+    basic_3x3: {
+      name: '01. 標準 3×3 確認表',
+      rows: 3, cols: 3, w: 300, h: 120,
+      headerBgColor: '#e2e8f0', headerColBgColor: '', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#0f172a',
+      cells: [['項目', '基準値', '実測・確認'], ['かぶり厚', '40mm以上', ''], ['配筋ピッチ', '@200', '']]
+    },
+    rebar_list: {
+      name: '02. 配筋・鉄筋リスト (合計=SUM付)',
+      rows: 5, cols: 4, w: 360, h: 185,
+      headerBgColor: '#dbeafe', headerColBgColor: '', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#1e3a8a',
+      cells: [
+        ['部位・符号', '鉄筋径', '本数', '長さ(m)'],
+        ['上端主筋', 'D16', '4', '4.5'],
+        ['下端主筋', 'D16', '4', '4.5'],
+        ['あばら筋', 'D10', '22', '1.8'],
+        ['合計', '-', '=SUM(C2:C4)', '=SUM(D2:D4)']
+      ]
+    },
+    dekigata: {
+      name: '03. 出来形管理・実測比較 (差計算付)',
+      rows: 5, cols: 4, w: 380, h: 185,
+      headerBgColor: '#dcfce7', headerColBgColor: '', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#14532d',
+      cells: [
+        ['測定項目', '設計値(mm)', '実測値(mm)', '差(実-設)'],
+        ['基礎幅 B', '1200', '1204', '=C2-B2'],
+        ['基礎高 H', '600', '598', '=C3-B3'],
+        ['天端レベル', '0', '+2', '=C4-B4'],
+        ['平均差', '-', '-', '=AVERAGE(D2:D4)']
+      ]
+    },
+    material_calc: {
+      name: '04. 資材数量・金額拾い出し表',
+      rows: 5, cols: 4, w: 380, h: 185,
+      headerBgColor: '#fef3c7', headerColBgColor: '', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#78350f',
+      cells: [
+        ['資材・部材名', '数量', '単価', '金額'],
+        ['単管パイプ 3m', '12', '1500', '=B2*C2'],
+        ['直交クランプ', '24', '250', '=B3*C3'],
+        ['足場板 4m', '6', '2800', '=B4*C4'],
+        ['合計金額', '=SUM(B2:B4)', '-', '=SUM(D2:D4)']
+      ]
+    },
+    ky_check: {
+      name: '05. KY危険予知・安全点検表',
+      rows: 4, cols: 3, w: 420, h: 165,
+      headerBgColor: '#fee2e2', headerColBgColor: '', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#991b1b',
+      cells: [
+        ['作業内容', '予想される危険', '安全対策・確認'],
+        ['開口部周辺作業', '踏み抜き・墜落', '手すり・養生フタ固定'],
+        ['重機旋回作業', '接触・挟まれ', '誘導員配置・立入禁止'],
+        ['資材揚重・運搬', '荷崩れ・腰痛', '介錯ロープ・2人運搬']
+      ]
+    },
+    schedule: {
+      name: '06. 工程・作業手順タイムテーブル',
+      rows: 4, cols: 3, w: 390, h: 160,
+      headerBgColor: '#e0e7ff', headerColBgColor: '', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#312e81',
+      cells: [
+        ['時間帯', '作業工程', '使用重機・確認'],
+        ['08:00〜10:00', '墨出し・資材搬入', 'ラフタークレーン'],
+        ['10:00〜15:00', '配筋・型枠組立', 'かぶり厚・スペーサー'],
+        ['15:00〜17:00', '自主検査・片付け', 'チェックリスト確認']
+      ]
+    },
+    spec_2col: {
+      name: '07. 2列 仕様・諸元スペック表 (左見出し)',
+      rows: 5, cols: 2, w: 320, h: 180,
+      headerBgColor: '#334155', headerColBgColor: '#f1f5f9', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#334155',
+      cellStyles: { '0_0': { text: '#ffffff' }, '0_1': { text: '#ffffff' } },
+      cells: [
+        ['仕様項目', '設計条件・規格'],
+        ['コンクリート強度', 'Fc24 (呼び強度27)'],
+        ['スランプ / 骨材', '18cm / 20mm'],
+        ['使用鉄筋種別', 'SD295A / SD345'],
+        ['最小かぶり厚', '土に接する部分 60mm']
+      ]
+    },
+    blackboard: {
+      name: '08. 工事写真黒板・管理ラベル',
+      rows: 4, cols: 2, w: 300, h: 155,
+      headerBgColor: '#065f46', headerColBgColor: '#ecfdf5', tableBgColor: '#ffffff', tableTextColor: '#0f172a', tableBorderColor: '#064e3b',
+      cellStyles: { '0_0': { text: '#ffffff' }, '0_1': { text: '#ffffff' } },
+      cells: [
+        ['工事名', '〇〇新築工事'],
+        ['工種', '基礎配筋・型枠工'],
+        ['測点・部位', 'X1-Y2 独立基礎 F1'],
+        ['確認事項', '主筋径・ピッチ・かぶり厚']
+      ]
+    }
+  };
+
+  const VARIATION_TAGS = [
+    '（標準仕様）', '（改修・リニューアル仕様）', '（狭小・制約部納まり）', '（耐震・補強仕様）',
+    '（寒冷地・断熱強化仕様）', '（防火区画対応仕様）', '（バリアフリー対応）', '（高耐久・重防食仕様）',
+    '（施工前確認チェック図）', '（自主検査・写真管理用）', '（是正・手直し指示用）', '（KY危険予知・安全確認用）',
+    '（断面詳細・寸法確認）'
   ];
 
+  // 1,000種類の略図カタログを自動構築（blank 1種 + 8カテゴリ×125種 = 1,001種 → ちょうど1,000種に調整）
+  const PRESETS_1000 = [
+    { key: 'blank', cat: 'foundation', name: '⬜ 0000. 白紙クリア（リセット）', desc: 'キャンバスを真っ白にリセットします', shape: 'blank', note: '' }
+  ];
+
+  let seqNo = 1;
+  PRESET_CATEGORIES_8.forEach(catObj => {
+    const seeds = BASE_PRESET_SEEDS[catObj.id] || [];
+    for (let i = 0; i < 125; i++) {
+      if (PRESETS_1000.length >= 1000) break;
+      const seed = seeds[i % seeds.length];
+      const vIdx = Math.floor(i / seeds.length);
+      const vTag = vIdx === 0 ? '' : VARIATION_TAGS[vIdx % VARIATION_TAGS.length];
+      const numStr = String(seqNo++).padStart(4, '0');
+      PRESETS_1000.push({
+        key: `p1000_${numStr}`,
+        cat: catObj.id,
+        name: `${numStr}. ${seed.t}${vTag}`,
+        desc: `${catObj.label}｜${seed.d}`,
+        shape: seed.shape,
+        note: `${seed.t}${vTag}\n${seed.note}`
+      });
+    }
+  });
+
   function getMamezuPresetCounts() {
-    const counts = { all: PRESETS_120.length, struct: 0, finish: 0, mep: 0, civil: 0 };
-    PRESETS_120.forEach(item => { if (item && typeof counts[item.cat] === 'number') counts[item.cat]++; });
+    const counts = { all: PRESETS_1000.length };
+    PRESET_CATEGORIES_8.forEach(c => { counts[c.id] = 0; });
+    PRESETS_1000.forEach(item => {
+      if (item && typeof counts[item.cat] === 'number') counts[item.cat]++;
+    });
     return counts;
+  }
+
+  function buildPresetObjects1000(key) {
+    if (!key || key === 'blank') return [];
+    const meta = PRESETS_1000.find(p => p.key === key);
+    const shape = meta ? meta.shape : 'section';
+    const labelMain = meta ? meta.name.replace(/^\d+\.\s*/, '') : '施工確認箇所';
+    const subNote = meta && meta.note ? meta.note.split('\n')[1] || '寸法・納まり確認' : '寸法・納まり確認';
+
+    const c = '#0f172a', r = '#dc2626', b = '#2563eb', g = '#059669', gy = '#64748b';
+    const L = (x1, y1, x2, y2, col = c, sw = 4, ls = 'solid', a1 = 'none', a2 = 'none') => ({
+      type: 'line', x1, y1, x2, y2, color: col, strokeWidth: sw, lineStyle: ls, dashPattern: 'none', arrowStart: a1, arrowEnd: a2, opacity: 100
+    });
+    const R = (x, y, w, h, col = c, sw = 4, ls = 'solid', fillTint = false) => ({
+      type: 'rect', x, y, w, h, color: col, strokeWidth: sw, lineStyle: ls, dashPattern: 'none', fillTint, opacity: 100
+    });
+    const C = (x, y, w, h, col = b, sw = 4, fillTint = true) => ({
+      type: 'circle', x, y, w, h, color: col, strokeWidth: sw, lineStyle: 'solid', dashPattern: 'none', fillTint, opacity: 100
+    });
+    const H = (x, y, w, h, pat = 'diag45', col = gy) => ({
+      type: 'hatch', x, y, w, h, color: col, strokeWidth: 2, lineStyle: 'solid', dashPattern: 'none', hatchPattern: pat, opacity: 100
+    });
+    const LD = (x1, y1, x2, y2, text, col = r) => ({
+      type: 'leader', x1, y1, x2, y2, text, color: col, textColor: '', fontSize: 20, strokeWidth: 3.5, lineStyle: 'solid', dashPattern: 'none', arrowStart: 'filled', arrowEnd: 'none', opacity: 100
+    });
+    const T = (x, y, text, col = c, fontSize = 22, boxStyle = 'solid') => ({
+      type: 'text', x, y, text, color: col, fontSize, textBoxStyle: boxStyle, opacity: 100
+    });
+    const CL = (x, y, w, h, col = r) => ({
+      type: 'cloud', x, y, w, h, color: col, strokeWidth: 3.5, lineStyle: 'solid', dashPattern: 'none', fillTint: false, opacity: 100
+    });
+
+    if (shape === 'plan') {
+      return [
+        L(120, 280, 840, 280, b, 3, 'dashdot'),
+        L(480, 60, 480, 500, b, 3, 'dashdot'),
+        R(280, 150, 400, 260, c, 4),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(560, 240, 690, 120, subNote, r)
+      ];
+    }
+    if (shape === 'footing') {
+      return [
+        R(240, 320, 480, 95, c, 4),
+        R(410, 130, 140, 190, c, 4),
+        H(220, 415, 520, 42, 'concrete', gy),
+        H(220, 457, 520, 45, 'gravel', gy),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(550, 250, 680, 150, subNote, r)
+      ];
+    }
+    if (shape === 'mat') {
+      return [
+        R(180, 320, 600, 110, c, 4),
+        R(410, 170, 140, 150, c, 4),
+        L(200, 345, 760, 345, r, 3.5),
+        L(200, 405, 760, 405, b, 3.5),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(600, 345, 700, 210, subNote, r)
+      ];
+    }
+    if (shape === 'pile') {
+      return [
+        R(240, 130, 480, 170, c, 4),
+        R(380, 300, 200, 190, gy, 4, 'solid', true),
+        L(415, 165, 415, 360, r, 4.5),
+        L(545, 165, 545, 360, r, 4.5),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(545, 240, 680, 150, subNote, r)
+      ];
+    }
+    if (shape === 'rebar') {
+      return [
+        R(260, 110, 440, 350, c, 4),
+        R(310, 160, 340, 250, r, 4),
+        C(315, 165, 22, 22, r), C(623, 165, 22, 22, r),
+        C(315, 383, 22, 22, r), C(623, 383, 22, 22, r),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(285, 280, 130, 210, subNote, b)
+      ];
+    }
+    if (shape === 'opening') {
+      return [
+        R(280, 140, 400, 280, c, 4),
+        L(280, 140, 680, 420, r, 3.5, 'dashed'),
+        L(680, 140, 280, 420, r, 3.5, 'dashed'),
+        CL(260, 120, 440, 320, r),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(620, 200, 710, 120, subNote, r)
+      ];
+    }
+    if (shape === 'sleeve') {
+      return [
+        R(180, 130, 600, 310, c, 4),
+        C(410, 215, 140, 140, b, 4, true),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(535, 255, 670, 160, subNote, r)
+      ];
+    }
+    if (shape === 'stair') {
+      return [
+        L(160, 440, 320, 440, c, 4), L(320, 440, 320, 350, c, 4),
+        L(320, 350, 460, 350, c, 4), L(460, 350, 460, 260, c, 4),
+        L(460, 260, 600, 260, c, 4),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(460, 305, 620, 380, subNote, r)
+      ];
+    }
+    if (shape === 'piping') {
+      return [
+        L(140, 240, 460, 240, b, 4.5, 'pipe_water', 'circle', 'filled'),
+        L(460, 320, 810, 320, r, 4.5, 'pipe_drain', 'none', 'filled'),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(540, 320, 660, 210, subNote, r)
+      ];
+    }
+    if (shape === 'scaffold') {
+      return [
+        R(340, 110, 380, 360, c, 4),
+        L(240, 90, 240, 470, b, 4), L(170, 90, 170, 470, b, 4),
+        L(170, 200, 340, 200, r, 4), L(170, 340, 340, 340, r, 4),
+        T(40, 42, labelMain, c, 20, 'solid'),
+        LD(240, 200, 60, 140, subNote, r)
+      ];
+    }
+    return [
+      R(220, 290, 520, 130, c, 4),
+      R(390, 130, 180, 160, c, 4),
+      H(224, 294, 512, 122, 'diag45', gy),
+      T(40, 42, labelMain, c, 20, 'solid'),
+      LD(480, 220, 660, 130, subNote, r)
+    ];
   }
 
   function buildPresetObjects120(key) {
@@ -247,18 +514,25 @@
   }
 
   global.GenbaMamezuShared = {
-    VERSION: '2026.12.05-pro-v2',
+    VERSION: '2026.12.05-pro-1000-v2',
     BRIDGE_STORAGE_KEY: 'genba_shared_mamezu_bridge_v1',
+    MY_PRESETS_STORAGE_KEY: 'mamezu_studio_my_presets_v1',
+    CUSTOM_TABLE_TPL_KEY: 'mamezu_studio_custom_table_tpl_v1',
     STYLE_DEFS,
-    PRESETS: PRESETS_120,
+    TABLE_TEMPLATES,
+    PRESET_CATEGORIES: PRESET_CATEGORIES_8,
+    PRESETS: PRESETS_1000,
     getPresetCounts: getMamezuPresetCounts,
-    buildPresetObjects: buildPresetObjects120,
+    buildPresetObjects: buildPresetObjects1000,
     Renderer: { hexToRgba, getDashArrayForObject, getArrowTrimOffset, drawArrowMarker, drawStyledSegment, drawHatchArea }
   };
   global.MAMEZU_STYLE_DEFS = STYLE_DEFS;
-  global.MAMEZU_PRESETS_120 = PRESETS_120;
-  global.MAMEZU_PRESETS_100 = PRESETS_120;
+  global.MAMEZU_TABLE_TEMPLATES = TABLE_TEMPLATES;
+  global.MAMEZU_PRESETS_1000 = PRESETS_1000;
+  global.MAMEZU_PRESETS_120 = PRESETS_1000;
+  global.MAMEZU_PRESETS_100 = PRESETS_1000;
   global.getMamezuPresetCounts = getMamezuPresetCounts;
-  global.buildPresetObjects100 = buildPresetObjects120;
-  global.buildPresetObjects120 = buildPresetObjects120;
+  global.buildPresetObjects1000 = buildPresetObjects1000;
+  global.buildPresetObjects100 = buildPresetObjects1000;
+  global.buildPresetObjects120 = buildPresetObjects1000;
 })(typeof window !== 'undefined' ? window : globalThis);
